@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmed - {{ salon.business_name }}</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * { font-family: 'Inter', system-ui, sans-serif; }
+        @keyframes checkmark {
+            0% { stroke-dashoffset: 100; }
+            100% { stroke-dashoffset: 0; }
+        }
+        .checkmark { animation: checkmark 0.5s ease-in-out; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex items-center justify-center p-6">
+    
+    <div class="max-w-md w-full">
+        <div class="bg-white rounded-3xl shadow-2xl p-10 text-center">
+            
+            <!-- Success Icon -->
+            <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg class="w-12 h-12 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path class="checkmark" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" 
+                          d="M5 13l4 4L19 7" stroke-dasharray="100" stroke-dashoffset="100"></path>
+                </svg>
+            </div>
+            
+            <h1 class="text-3xl font-black text-gray-900 mb-3">Booking Confirmed!</h1>
+            <p class="text-gray-600 mb-8">Your appointment has been successfully booked</p>
+            
+            <!-- Booking Details -->
+            <div class="bg-gray-50 rounded-2xl p-6 mb-6 text-left">
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <i class="fas fa-user text-primary w-5"></i>
+                        <div>
+                            <p class="text-xs text-gray-500">Customer</p>
+                            <p class="font-bold text-gray-900">{{ customer_name }}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center space-x-3">
+                        <i class="fas fa-scissors text-primary w-5"></i>
+                        <div>
+                            <p class="text-xs text-gray-500">Service</p>
+                            <p class="font-bold text-gray-900">{{ service.name }}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center space-x-3">
+                        <i class="fas fa-calendar text-primary w-5"></i>
+                        <div>
+                            <p class="text-xs text-gray-500">Date</p>
+                            <p class="font-bold text-gray-900">{{ appointment_date.strftime('%B %d, %Y') }}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center space-x-3">
+                        <i class="fas fa-clock text-primary w-5"></i>
+                        <div>
+                            <p class="text-xs text-gray-500">Time</p>
+                            <p class="font-bold text-gray-900">{{ appointment_time.strftime('%I:%M %p') }}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center space-x-3">
+                        <i class="fas fa-tag text-primary w-5"></i>
+                        <div>
+                            <p class="text-xs text-gray-500">Price</p>
+                            <p class="font-bold text-gray-900">₦{{ "{:,}".format(service.price) }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Status Badge -->
+            <div class="bg-yellow-50 border-2 border-yellow-200 rounded-xl p-4 mb-6">
+                <p class="text-sm font-bold text-yellow-800">
+                    <i class="fas fa-clock mr-2"></i>Status: Pending Confirmation
+                </p>
+                <p class="text-xs text-yellow-700 mt-1">You'll receive a confirmation message soon</p>
+            </div>
+            
+            <!-- Action Button -->
+            <a href="{{ url_for('business_landing', slug=salon.slug) }}" 
+               class="block w-full bg-gradient-to-r from-primary to-secondary text-white py-4 rounded-xl font-bold hover:shadow-lg transition-all">
+                <i class="fas fa-arrow-left mr-2"></i>Back to Booking Page
+            </a>
+            
+            <p class="text-sm text-gray-500 mt-6">
+                Contact: {{ salon.phone or 'Check your booking confirmation' }}
+            </p>
+        </div>
+    </div>
+    
+</body>
+</html>

@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+{% block title %}Pricing - MicroBiz{% endblock %}
+{% block body %}
+
+<div class="min-h-screen bg-gradient-to-br from-gray-50 to-indigo-50">
+    
+    <!-- Header -->
+    <header class="bg-white border-b shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 py-6 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 gradient-purple-blue rounded-xl flex items-center justify-center">
+                    <i class="fas fa-cut text-white text-xl"></i>
+                </div>
+                <h1 class="text-2xl font-black">MicroBiz</h1>
+            </div>
+            
+            {% if current_user.is_authenticated %}
+            <a href="{{ url_for('dashboard') }}" class="text-primary font-bold hover:text-secondary">
+                <i class="fas fa-arrow-left mr-2"></i>Back to Dashboard
+            </a>
+            {% else %}
+            <a href="{{ url_for('login') }}" class="text-primary font-bold hover:text-secondary">
+                Login
+            </a>
+            {% endif %}
+        </div>
+    </header>
+    
+    <!-- Pricing Section -->
+    <section class="py-16">
+        <div class="max-w-7xl mx-auto px-4">
+            
+            <!-- Section Header -->
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-5xl font-black text-gray-900 mb-4">Simple, Transparent Pricing</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Choose the perfect plan for your salon. No hidden fees. Cancel anytime.
+                </p>
+            </div>
+            
+            <!-- Pricing Cards -->
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                
+                <!-- FREE PLAN -->
+                <div class="bg-white rounded-3xl p-8 shadow-lg border-2 border-gray-200 hover:shadow-2xl transition-all" data-aos="fade-up">
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Free Trial</h3>
+                        <div class="my-6">
+                            <span class="text-5xl font-black text-gray-900">₦0</span>
+                            <span class="text-gray-600">/forever</span>
+                        </div>
+                        <p class="text-gray-600">Perfect for trying out MicroBiz</p>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                            <span class="text-gray-700"><strong>20 bookings</strong> per month</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                            <span class="text-gray-700"><strong>2 staff members</strong></span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                            <span class="text-gray-700"><strong>5 services</strong></span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                            <span class="text-gray-700">Basic analytics</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                            <span class="text-gray-700">Customer management</span>
+                        </li>
+                        <li class="flex items-start space-x-3 opacity-50">
+                            <i class="fas fa-times-circle text-gray-400 mt-1"></i>
+                            <span class="text-gray-400">Advanced analytics</span>
+                        </li>
+                        <li class="flex items-start space-x-3 opacity-50">
+                            <i class="fas fa-times-circle text-gray-400 mt-1"></i>
+                            <span class="text-gray-400">Export reports</span>
+                        </li>
+                        <li class="flex items-start space-x-3 opacity-50">
+                            <i class="fas fa-times-circle text-gray-400 mt-1"></i>
+                            <span class="text-gray-400">Staff performance</span>
+                        </li>
+                    </ul>
+                    
+                    <a href="{{ url_for('register') }}" class="block w-full text-center bg-gray-100 text-gray-700 py-4 rounded-xl font-bold hover:bg-gray-200 transition-all">
+                        Start Free Trial
+                    </a>
+                </div>
+                
+                <!-- PRO PLAN (POPULAR) -->
+                <div class="bg-gradient-to-br from-primary to-secondary rounded-3xl p-8 shadow-2xl transform scale-105 relative" data-aos="fade-up" data-aos-delay="100">
+                    
+                    <!-- Popular Badge -->
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-accent text-white px-6 py-2 rounded-full text-sm font-bold shadow-lg">
+                        🔥 MOST POPULAR
+                    </div>
+                    
+                    <div class="text-center mb-8 mt-4">
+                        <h3 class="text-2xl font-bold text-white mb-2">Pro</h3>
+                        <div class="my-6">
+                            <span class="text-5xl font-black text-white">₦5,000</span>
+                            <span class="text-white/80">/month</span>
+                        </div>
+                        <p class="text-white/90">For growing salons</p>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8 text-white">
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-check-circle text-green-300 mt-1"></i>
+                            <span><strong>Unlimited bookings</strong></span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-check-circle text-green-300 mt-1"></i>
+                            <span><strong>Unlimited staff</strong></span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-check-circle text-green-300 mt-1"></i>
+                            <span><strong>Unlimited services</strong></span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-check-circle text-green-300 mt-1"></i>
+                            <span><strong>Advanced analytics</strong> (charts & trends)</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-check-circle text-green-300 mt-1"></i>
+                            <span><strong>Export reports</strong> (PDF/Excel)</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-check-circle text-green-300 mt-1"></i>
+                            <span>Full customer history</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-check-circle text-green-300 mt-1"></i>
+                            <span>Priority support</span>
+                        </li>
+                        <li class="flex items-start space-x-3 opacity-60">
+                            <i class="fas fa-times-circle text-white/50 mt-1"></i>
+                            <span>Staff performance tracking</span>
+                        </li>
+                    </ul>
+                    
+                    {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('upgrade', plan='pro', duration='monthly') }}" class="block w-full text-center bg-white text-primary py-4 rounded-xl font-bold hover:shadow-2xl transition-all">
+                        Upgrade to Pro
+                    </a>
+                    {% else %}
+                    <a href="{{ url_for('register') }}" class="block w-full text-center bg-white text-primary py-4 rounded-xl font-bold hover:shadow-2xl transition-all">
+                        Start Free Trial
+                    </a>
+                    {% endif %}
+                </div>
+                
+                <!-- BUSINESS PLAN -->
+                <div class="bg-white rounded-3xl p-8 shadow-lg border-2 border-gray-200 hover:shadow-2xl transition-all" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Business</h3>
+                        <div class="my-6">
+                            <span class="text-5xl font-black text-gray-900">₦15,000</span>
+                            <span class="text-gray-600">/month</span>
+                        </div>
+                        <p class="text-gray-600">For salon chains</p>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                            <span class="text-gray-700"><strong>Everything in Pro</strong></span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                            <span class="text-gray-700"><strong>Staff performance</strong> tracking</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                            <span class="text-gray-700"><strong>Multiple locations</strong> (coming soon)</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                            <span class="text-gray-700"><strong>WhatsApp alerts</strong> (coming soon)</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                            <span class="text-gray-700"><strong>Custom branding</strong></span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                            <span class="text-gray-700">Priority support</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                            <span class="text-gray-700">Phone support</span>
+                        </li>
+                    </ul>
+                    
+                    {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('upgrade', plan='business', duration='monthly') }}" class="block w-full text-center gradient-purple-blue text-white py-4 rounded-xl font-bold hover:shadow-2xl transition-all">
+                        Upgrade to Business
+                    </a>
+                    {% else %}
+                    <a href="{{ url_for('register') }}" class="block w-full text-center gradient-purple-blue text-white py-4 rounded-xl font-bold hover:shadow-2xl transition-all">
+                        Start Free Trial
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Money Back Guarantee -->
+            <div class="text-center mt-16" data-aos="fade-up">
+                <div class="inline-flex items-center space-x-3 bg-white px-8 py-4 rounded-full shadow-lg">
+                    <i class="fas fa-shield-check text-green-500 text-2xl"></i>
+                    <span class="font-bold text-gray-900">14-Day Free Trial • No Credit Card Required • Cancel Anytime</span>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+{% endblock %}

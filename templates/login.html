@@ -1,0 +1,231 @@
+{% extends "base.html" %}
+
+{% block title %}Login - MicroBiz{% endblock %}
+
+{% block body %}
+
+<div class="min-h-screen flex">
+    
+    <!-- LEFT SIDE: Branding & Features (Hidden on mobile) -->
+    <div class="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-primary via-indigo-600 to-secondary relative overflow-hidden">
+        
+        <!-- Animated Background -->
+        <div class="absolute inset-0">
+            <div class="absolute top-20 right-20 w-96 h-96 bg-white/10 rounded-full blur-3xl animate-float"></div>
+            <div class="absolute bottom-20 left-20 w-96 h-96 bg-accent/20 rounded-full blur-3xl animate-float" style="animation-delay: 2s;"></div>
+        </div>
+        
+        <div class="relative z-10 flex flex-col justify-between p-12 text-white w-full">
+            
+            <!-- Logo -->
+            <div class="flex items-center space-x-3">
+                <div class="w-14 h-14 bg-white/20 backdrop-blur rounded-xl flex items-center justify-center">
+                    <i class="fas fa-cut text-white text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-3xl font-black">MicroBiz</h1>
+                    <p class="text-sm text-white/80">Salon Management</p>
+                </div>
+            </div>
+            
+            <!-- Center Content -->
+            <div class="space-y-8" data-aos="fade-right">
+                <div>
+                    <h2 class="text-5xl font-black mb-6 leading-tight">
+                        Welcome Back!<br>
+                        Let's Grow Your<br>
+                        <span class="text-accent">Salon Business</span>
+                    </h2>
+                    <p class="text-xl text-white/90">
+                        Join 500+ salon owners managing their business better with MicroBiz.
+                    </p>
+                </div>
+                
+                <!-- Features List -->
+                <div class="space-y-4">
+                    <div class="flex items-start space-x-4 glass rounded-xl p-4">
+                        <div class="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-calendar-check text-2xl"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-lg">Smart Booking</p>
+                            <p class="text-white/80 text-sm">Automated appointments & reminders</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-4 glass rounded-xl p-4">
+                        <div class="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-chart-line text-2xl"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-lg">Real-time Analytics</p>
+                            <p class="text-white/80 text-sm">Track revenue & performance</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-4 glass rounded-xl p-4">
+                        <div class="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-users text-2xl"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-lg">Staff Management</p>
+                            <p class="text-white/80 text-sm">Schedules, payroll & more</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Testimonial -->
+            <div class="glass rounded-2xl p-6" data-aos="fade-up">
+                <div class="flex items-center space-x-1 text-yellow-400 mb-3">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="text-white/90 mb-4 leading-relaxed">
+                    "MicroBiz helped me increase bookings by 60% in just 2 months. Best decision for my salon!"
+                </p>
+                <div class="flex items-center space-x-3">
+                    <img src="https://i.pravatar.cc/48?img=5" class="w-12 h-12 rounded-full border-2 border-white/30" alt="Customer">
+                    <div>
+                        <p class="font-bold">Amaka Obi</p>
+                        <p class="text-sm text-white/70">Glam Studios, Lagos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- RIGHT SIDE: Login Form -->
+    <div class="w-full lg:w-1/2 flex items-center justify-center p-8 bg-gray-50">
+        <div class="w-full max-w-md" data-aos="fade-left">
+            
+            <!-- Mobile Logo (Shown only on mobile) -->
+            <div class="lg:hidden flex items-center justify-center space-x-3 mb-8">
+                <div class="w-12 h-12 gradient-purple-blue rounded-xl flex items-center justify-center shadow-glow">
+                    <i class="fas fa-cut text-white text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-black bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                        MicroBiz
+                    </h1>
+                </div>
+            </div>
+            
+            <!-- Form Header -->
+            <div class="text-center mb-8">
+                <h2 class="text-4xl font-black text-gray-900 mb-3">Welcome Back!</h2>
+                <p class="text-gray-600">Login to access your dashboard</p>
+            </div>
+            
+            <!-- Login Form -->
+            <div class="bg-white rounded-3xl shadow-2xl p-8 border border-gray-100">
+                
+                <form method="POST" action="{{ url_for('login') }}" class="space-y-6">
+                    {{ form.hidden_tag() }}
+                    
+                    <!-- Email Field -->
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">
+                            <i class="fas fa-envelope text-primary mr-2"></i>Email Address
+                        </label>
+                        {{ form.email(class="w-full px-4 py-4 rounded-xl border-2 border-gray-200 focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/10 transition-all text-gray-900 font-medium placeholder-gray-400", placeholder="you@salon.com") }}
+                        {% if form.email.errors %}
+                            <p class="text-red-500 text-sm mt-2">
+                                <i class="fas fa-exclamation-circle mr-1"></i>
+                                {{ form.email.errors[0] }}
+                            </p>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Password Field -->
+                    <div x-data="{ showPassword: false }">
+                        <label class="block text-sm font-bold text-gray-700 mb-2">
+                            <i class="fas fa-lock text-primary mr-2"></i>Password
+                        </label>
+                        <div class="relative">
+                            {{ form.password(class="w-full px-4 py-4 rounded-xl border-2 border-gray-200 focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/10 transition-all text-gray-900 font-medium placeholder-gray-400", placeholder="Enter your password", 
+                            x_bind_type="showPassword ? 'text' : 'password'") }}
+                            <button type="button" 
+                                    @click="showPassword = !showPassword"
+                                    class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-primary">
+                                <i :class="showPassword ? 'fas fa-eye-slash' : 'fas fa-eye'"></i>
+                            </button>
+                        </div>
+                        {% if form.password.errors %}
+                            <p class="text-red-500 text-sm mt-2">
+                                <i class="fas fa-exclamation-circle mr-1"></i>
+                                {{ form.password.errors[0] }}
+                            </p>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Remember Me & Forgot Password -->
+                    <div class="flex items-center justify-between">
+                        <label class="flex items-center space-x-2 cursor-pointer">
+                            {{ form.remember(class="w-5 h-5 rounded border-2 border-gray-300 text-primary focus:ring-primary cursor-pointer") }}
+                            <span class="text-sm font-medium text-gray-700">Remember me</span>
+                        </label>
+                        <a href="#" class="text-sm font-bold text-primary hover:text-secondary">
+                            Forgot password?
+                        </a>
+                    </div>
+                    
+                    <!-- Submit Button -->
+                    <button type="submit" 
+                            class="w-full gradient-purple-blue text-white py-4 rounded-xl font-bold text-lg shadow-premium hover:shadow-glow transform hover:scale-105 transition-all">
+                        <i class="fas fa-sign-in-alt mr-2"></i>Login to Dashboard
+                    </button>
+                </form>
+                
+                <!-- Divider -->
+                <div class="relative my-8">
+                    <div class="absolute inset-0 flex items-center">
+                        <div class="w-full border-t border-gray-200"></div>
+                    </div>
+                    <div class="relative flex justify-center text-sm">
+                        <span class="px-4 bg-white text-gray-500 font-medium">Or continue with</span>
+                    </div>
+                </div>
+                
+                <!-- Social Login Buttons (Future Feature) -->
+                <div class="grid grid-cols-2 gap-4">
+                    <button class="flex items-center justify-center space-x-2 px-4 py-3 border-2 border-gray-200 rounded-xl hover:border-primary hover:bg-primary/5 transition-all font-semibold text-gray-700">
+                        <i class="fab fa-google text-xl text-red-500"></i>
+                        <span>Google</span>
+                    </button>
+                    <button class="flex items-center justify-center space-x-2 px-4 py-3 border-2 border-gray-200 rounded-xl hover:border-primary hover:bg-primary/5 transition-all font-semibold text-gray-700">
+                        <i class="fab fa-facebook text-xl text-blue-600"></i>
+                        <span>Facebook</span>
+                    </button>
+                </div>
+                
+                <!-- Sign Up Link -->
+                <div class="text-center mt-8 pt-6 border-t border-gray-100">
+                    <p class="text-gray-600">
+                        Don't have an account? 
+                        <a href="{{ url_for('signup') }}" class="font-bold text-primary hover:text-secondary">
+                            Sign up for free <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Trust Badges -->
+            <div class="flex items-center justify-center space-x-6 mt-8 text-sm text-gray-500">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-shield-check text-green-500"></i>
+                    <span>Secure Login</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-lock text-primary"></i>
+                    <span>SSL Encrypted</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

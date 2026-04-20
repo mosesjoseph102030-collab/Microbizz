@@ -1,0 +1,132 @@
+<!-- Single Booking Card Component -->
+<div class="bg-white rounded-2xl p-6 shadow-lg border-l-4 
+            {% if apt.status == 'pending' %}border-yellow-500
+            {% elif apt.status == 'confirmed' %}border-green-500
+            {% elif apt.status == 'completed' %}border-blue-500
+            {% else %}border-red-500{% endif %}
+            hover:shadow-xl transition-all">
+    
+    <div class="flex items-start justify-between mb-4">
+        
+        <!-- Customer Info -->
+        <div class="flex items-start space-x-4">
+            <div class="w-12 h-12 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center text-white font-bold text-xl flex-shrink-0">
+                {{ apt.customer.name[0].upper() if apt.customer else 'U' }}
+            </div>
+            
+            <div>
+                <h4 class="text-lg font-bold text-gray-900">{{ apt.customer.name if apt.customer else 'Unknown' }}</h4>
+                <p class="text-sm text-gray-600">
+                    <i class="fas fa-phone mr-1"></i>{{ apt.customer.phone if apt.customer else 'N/A' }}
+                </p>
+                {% if apt.customer and apt.customer.email %}
+                <p class="text-sm text-gray-600">
+                    <i class="fas fa-envelope mr-1"></i>{{ apt.customer.email }}
+                </p>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Status Badge -->
+        <span class="px-4 py-2 rounded-full text-sm font-bold
+                    {% if apt.status == 'pending' %}bg-yellow-100 text-yellow-800
+                    {% elif apt.status == 'confirmed' %}bg-green-100 text-green-800
+                    {% elif apt.status == 'completed' %}bg-blue-100 text-blue-800
+                    {% else %}bg-red-100 text-red-800{% endif %}">
+            {{ apt.status|title }}
+        </span>
+    </div>
+    
+    <!-- Appointment Details -->
+    <div class="grid md:grid-cols-2 gap-4 mb-4 p-4 bg-gray-50 rounded-xl">
+        <div>
+            <p class="text-xs text-gray-500 mb-1">Service</p>
+            <p class="font-bold text-gray-900">
+                <i class="fas fa-scissors text-primary mr-2"></i>
+                {{ apt.service.name if apt.service else 'N/A' }}
+            </p>
+        </div>
+        
+        <div>
+            <p class="text-xs text-gray-500 mb-1">Price</p>
+            <p class="font-bold text-green-600 text-lg">
+                ₦{{ "{:,}".format(apt.service.price) if apt.service else '0' }}
+            </p>
+        </div>
+        
+        <div>
+            <p class="text-xs text-gray-500 mb-1">Date</p>
+            <p class="font-bold text-gray-900">
+                <i class="fas fa-calendar text-primary mr-2"></i>
+                {{ apt.appointment_date.strftime('%B %d, %Y') if apt.appointment_date else 'N/A' }}
+            </p>
+        </div>
+        
+        <div>
+            <p class="text-xs text-gray-500 mb-1">Time</p>
+            <p class="font-bold text-gray-900">
+                <i class="fas fa-clock text-primary mr-2"></i>
+                {{ apt.appointment_time.strftime('%I:%M %p') if apt.appointment_time else 'N/A' }}
+            </p>
+        </div>
+    </div>
+    
+    <!-- Notes -->
+    {% if apt.notes %}
+    <div class="bg-blue-50 border-l-4 border-blue-400 p-3 rounded mb-4">
+        <p class="text-sm text-gray-700">
+            <i class="fas fa-comment text-blue-600 mr-2"></i>
+            <strong>Notes:</strong> {{ apt.notes }}
+        </p>
+    </div>
+    {% endif %}
+    
+    <!-- Action Buttons -->
+    <div class="flex flex-wrap gap-2 pt-4 border-t border-gray-200">
+        
+        {% if apt.status == 'pending' %}
+            <form method="POST" action="{{ url_for('update_booking', booking_id=apt.id, status='confirmed') }}" class="inline">
+                <button type="submit" class="px-4 py-2 bg-green-500 text-white rounded-lg font-bold hover:bg-green-600 transition-colors">
+                    <i class="fas fa-check mr-1"></i>Accept
+                </button>
+            </form>
+            
+            <form method="POST" action="{{ url_for('update_booking', booking_id=apt.id, status='cancelled') }}" class="inline" onsubmit="return confirm('Cancel this appointment?')">
+                <button type="submit" class="px-4 py-2 bg-red-500 text-white rounded-lg font-bold hover:bg-red-600 transition-colors">
+                    <i class="fas fa-times mr-1"></i>Reject
+                </button>
+            </form>
+        {% endif %}
+        
+        {% if apt.status == 'confirmed' %}
+            <form method="POST" action="{{ url_for('update_booking', booking_id=apt.id, status='completed') }}" class="inline">
+                <button type="submit" class="px-4 py-2 bg-blue-500 text-white rounded-lg font-bold hover:bg-blue-600 transition-colors">
+                    <i class="fas fa-check-double mr-1"></i>Mark Complete
+                </button>
+            </form>
+            
+            <form method="POST" action="{{ url_for('update_booking', booking_id=apt.id, status='cancelled') }}" class="inline" onsubmit="return confirm('Cancel this appointment?')">
+                <button type="submit" class="px-4 py-2 bg-red-500 text-white rounded-lg font-bold hover:bg-red-600 transition-colors">
+                    <i class="fas fa-ban mr-1"></i>Cancel
+                </button>
+            </form>
+        {% endif %}
+        
+        {% if apt.status == 'completed' %}
+            <span class="px-4 py-2 bg-blue-100 text-blue-800 rounded-lg font-bold">
+                <i class="fas fa-check-circle mr-1"></i>Completed
+            </span>
+        {% endif %}
+        
+        {% if apt.status == 'cancelled' %}
+            <span class="px-4 py-2 bg-red-100 text-red-800 rounded-lg font-bold">
+                <i class="fas fa-times-circle mr-1"></i>Cancelled
+            </span>
+        {% endif %}
+        
+        <!-- View Customer Details -->
+        <a href="{{ url_for('customer_detail', customer_id=apt.customer.id) }}" class="ml-auto px-4 py-2 bg-gray-100 text-gray-700 rounded-lg font-bold hover:bg-gray-200 transition-colors">
+            <i class="fas fa-user mr-1"></i>Customer Details
+        </a>
+    </div>
+</div>

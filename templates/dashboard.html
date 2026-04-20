@@ -1,0 +1,552 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - MicroBiz{% endblock %}
+
+{% block body %}
+
+<div x-data="{ sidebarOpen: true, notifOpen: false }" class="flex h-screen bg-gray-50 overflow-hidden">
+<div x-data="{ sidebarOpen: true, notifOpen: false }" class="flex h-screen bg-gray-50 overflow-hidden">
+    
+    <!-- PREMIUM SIDEBAR -->
+    <aside :class="sidebarOpen ? 'w-72' : 'w-20'" class="bg-gradient-to-b from-gray-900 via-indigo-900 to-gray-900 text-white transition-all duration-300 shadow-2xl flex flex-col">
+        
+        <!-- Logo Section -->
+        <div class="p-6 border-b border-white/10">
+            <div class="flex items-center justify-between">
+                <div x-show="sidebarOpen" class="flex items-center space-x-3">
+                    <div class="w-12 h-12 gradient-purple-blue rounded-xl flex items-center justify-center shadow-glow">
+                        <i class="fas fa-cut text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-black">MicroBiz</h1>
+                        <p class="text-xs text-gray-400">Salon Management</p>
+                    </div>
+                </div>
+                <button @click="sidebarOpen = !sidebarOpen" class="p-2 hover:bg-white/10 rounded-lg transition-colors">
+                    <i :class="sidebarOpen ? 'fa-chevron-left' : 'fa-chevron-right'" class="fas text-gray-400"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Salon Info Card -->
+        <div x-show="sidebarOpen" class="p-6 border-b border-white/10">
+            <div class="glass rounded-xl p-4">
+                <div class="flex items-center space-x-3 mb-3">
+                    <div class="w-10 h-10 bg-gradient-to-r from-accent to-orange-600 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-store text-white"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="font-bold text-white truncate">{{ current_user.salon.name if current_user.salon else 'My Salon' }}</p>
+                        <p class="text-xs text-gray-400">Owner Account</p>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between text-xs">
+                    <span class="text-gray-400">Plan:</span>
+                    <span class="bg-accent/20 text-accent px-2 py-1 rounded-full font-bold">
+                        {% if current_user.subscription_status == 'trial' %}FREE TRIAL{% else %}PRO{% endif %}
+                    </span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Navigation Menu -->
+        
+    <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
+    <a href="{{ url_for('dashboard') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-white/10">
+        <i class="fas fa-chart-pie text-xl w-6"></i>
+        <span x-show="sidebarOpen" class="font-medium">Dashboard</span>
+    </a>
+    
+    <a href="{{ url_for('bookings') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-white/10">
+        <i class="fas fa-calendar-alt text-xl w-6"></i>
+        <span x-show="sidebarOpen" class="font-medium">Bookings</span>
+    </a>
+    
+    <a href="{{ url_for('services') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-white/10">
+        <i class="fas fa-scissors text-xl w-6"></i>
+        <span x-show="sidebarOpen" class="font-medium">Services</span>
+    </a>
+    
+    <a href="{{ url_for('staff') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-white/10">
+        <i class="fas fa-users text-xl w-6"></i>
+        <span x-show="sidebarOpen" class="font-medium">Staff</span>
+    </a>
+    
+    <a href="{{ url_for('customers') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-white/10">
+        <i class="fas fa-user-friends text-xl w-6"></i>
+        <span x-show="sidebarOpen" class="font-medium">Customers</span>
+    </a>
+    
+    <!-- ANALYTICS LINK (NEW!) -->
+    <a href="{{ url_for('analytics') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-white/10">
+        <i class="fas fa-chart-bar text-xl w-6"></i>
+        <span x-show="sidebarOpen" class="font-medium">Analytics</span>
+    </a>
+    
+    <!-- PRICING/UPGRADE LINK (NEW!) -->
+    {% if current_user.subscription_plan in ['trial', 'free'] %}
+    <a href="{{ url_for('pricing') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl bg-gradient-to-r from-accent to-orange-600 text-white shadow-lg">
+        <i class="fas fa-crown text-xl w-6"></i>
+        <span x-show="sidebarOpen" class="font-semibold">Upgrade</span>
+    </a>
+    {% endif %}
+    
+    <a href="{{ url_for('settings') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-white/10">
+        <i class="fas fa-cog text-xl w-6"></i>
+        <span x-show="sidebarOpen" class="font-medium">Settings</span>
+    </a>
+</nav>  
+        
+        <!-- User Profile Footer -->
+        <div class="p-4 border-t border-white/10">
+            <div x-show="sidebarOpen" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-white/10 cursor-pointer">
+                <div class="w-10 h-10 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center font-bold">
+                    {{ current_user.username[0].upper() }}
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p class="font-semibold text-sm truncate">{{ current_user.username }}</p>
+                    <p class="text-xs text-gray-400 truncate">{{ current_user.email }}</p>
+                </div>
+            </div>
+            <a href="{{ url_for('logout') }}" class="flex items-center justify-center space-x-2 mt-2 px-4 py-3 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-400 transition-colors">
+                <i class="fas fa-sign-out-alt"></i>
+                <span x-show="sidebarOpen" class="font-semibold">Logout</span>
+            </a>
+        </div>
+    </aside>
+    
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 overflow-y-auto">
+        
+        <!-- TOP HEADER BAR -->
+        <header class="bg-white border-b border-gray-200 sticky top-0 z-40 shadow-sm">
+            <div class="px-8 py-5 flex items-center justify-between">
+                <!-- Left: Page Title -->
+                <div>
+                    <h1 class="text-3xl font-black text-gray-900">Dashboard</h1>
+                    <p class="text-gray-600 mt-1">Welcome back, {{ current_user.username }}! 👋</p>
+                </div>
+                
+                <!-- Right: Actions -->
+                <div class="flex items-center space-x-4">
+                    
+                    <!-- Search -->
+                    <div class="hidden md:block relative">
+                        <input type="text" placeholder="Search..." class="w-64 pl-10 pr-4 py-2 rounded-xl border-2 border-gray-200 focus:border-primary focus:outline-none">
+                        <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    </div>
+                    
+                    <!-- Notifications -->
+                    <div class="relative">
+                        <button @click="notifOpen = !notifOpen" class="relative p-3 rounded-xl hover:bg-gray-100 transition-colors">
+                            <i class="fas fa-bell text-gray-600 text-xl"></i>
+                            <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full animate-pulse"></span>
+                        </button>
+                        
+                        <!-- Notifications Dropdown -->
+                        <div x-show="notifOpen" 
+                             @click.away="notifOpen = false"
+                             x-cloak
+                             class="absolute right-0 mt-2 w-96 bg-white rounded-2xl shadow-2xl border border-gray-200">
+                            <div class="p-4 border-b border-gray-100 flex items-center justify-between">
+                                <h3 class="font-bold text-gray-900">Notifications</h3>
+                                <span class="text-xs bg-red-100 text-red-600 px-2 py-1 rounded-full font-bold">3 New</span>
+                            </div>
+                            <div class="max-h-96 overflow-y-auto">
+                                <div class="p-4 hover:bg-gray-50 border-b border-gray-100 cursor-pointer">
+                                    <div class="flex items-start space-x-3">
+                                        <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                            <i class="fas fa-calendar-check text-green-600"></i>
+                                        </div>
+                                        <div class="flex-1">
+                                            <p class="font-semibold text-gray-900 text-sm">New Booking!</p>
+                                            <p class="text-xs text-gray-600">Hair styling appointment at 3:00 PM</p>
+                                            <p class="text-xs text-gray-400 mt-1">5 minutes ago</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="p-4 hover:bg-gray-50 border-b border-gray-100 cursor-pointer">
+                                    <div class="flex items-start space-x-3">
+                                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                            <i class="fas fa-star text-blue-600"></i>
+                                        </div>
+                                        <div class="flex-1">
+                                            <p class="font-semibold text-gray-900 text-sm">New Review</p>
+                                            <p class="text-xs text-gray-600">5-star rating from Chioma E.</p>
+                                            <p class="text-xs text-gray-400 mt-1">1 hour ago</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-3 border-t border-gray-100 text-center">
+                                <a href="#" class="text-sm font-bold text-primary hover:text-secondary">View All</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Action Button -->
+                    <a href="{{ url_for('bookings') }}" class="gradient-purple-blue text-white px-6 py-3 rounded-xl font-bold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all">
+                        <i class="fas fa-plus mr-2"></i>New Booking
+                    </a>
+                </div>
+            </div>
+        </header>
+        
+        <!-- DASHBOARD CONTENT -->
+        <div class="p-8 space-y-8">
+            
+            <!-- STATS CARDS ROW -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Today's Revenue -->
+                <div class="bg-gradient-to-br from-primary to-indigo-600 rounded-2xl p-6 text-white shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all" data-aos="fade-up">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-14 h-14 bg-white/20 backdrop-blur rounded-xl flex items-center justify-center">
+                            <i class="fas fa-naira-sign text-3xl"></i>
+                        </div>
+                        <span class="text-sm bg-green-400 text-white px-3 py-1 rounded-full font-bold">
+                            <i class="fas fa-arrow-up mr-1"></i>12%
+                        </span>
+                    </div>
+                    <h3 class="text-4xl font-black mb-2">₦{{ "{:,}".format(today_revenue|default(0)) }}</h3>
+                    <p class="text-white/80 font-medium">Today's Revenue</p>
+                </div>
+                
+                <!-- Total Bookings -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all border border-gray-100" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-calendar-check text-3xl text-green-600"></i>
+                        </div>
+                        <span class="text-sm bg-green-100 text-green-600 px-3 py-1 rounded-full font-bold">
+                            <i class="fas fa-arrow-up mr-1"></i>8%
+                        </span>
+                    </div>
+                    <h3 class="text-4xl font-black text-gray-900 mb-2">{{ total_bookings|default(0) }}</h3>
+                    <p class="text-gray-600 font-medium">Total Bookings</p>
+                </div>
+                
+                <!-- Active Staff -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all border border-gray-100" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-users text-3xl text-purple-600"></i>
+                        </div>
+                        <span class="text-sm bg-blue-100 text-blue-600 px-3 py-1 rounded-full font-bold">
+                            +2
+                        </span>
+                    </div>
+                    <h3 class="text-4xl font-black text-gray-900 mb-2">{{ total_staff|default(0) }}</h3>
+                    <p class="text-gray-600 font-medium">Active Staff</p>
+                </div>
+                
+                <!-- Customer Rating -->
+                <div class="bg-gradient-to-br from-accent to-orange-600 rounded-2xl p-6 text-white shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-14 h-14 bg-white/20 backdrop-blur rounded-xl flex items-center justify-center">
+                            <i class="fas fa-star text-3xl"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-4xl font-black mb-2">4.9</h3>
+                    <p class="text-white/80 font-medium">Customer Rating</p>
+                </div>
+            </div>
+
+              <!-- Revenue Chart + Recent Activity (Side by Side) -->
+            <div class="grid lg:grid-cols-3 gap-6">
+                
+                <!-- Revenue Chart (Takes 2 columns - BIGGER!) -->
+                <div class="lg:col-span-2 bg-white rounded-2xl shadow-lg p-8" data-aos="fade-up">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-2xl font-bold text-gray-900">
+                            <i class="fas fa-chart-line text-primary mr-2"></i>Revenue Trends
+                        </h3>
+                        <select class="px-4 py-2 border-2 border-gray-200 rounded-xl font-semibold text-sm focus:border-primary focus:outline-none">
+                            <option>Last 7 Days</option>
+                            <option>Last 30 Days</option>
+                            <option>Last 3 Months</option>
+                        </select>
+                    </div>
+                    <div style="position: relative; height: 400px;">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Recent Activity (Takes 1 column - Side) -->
+                <div class="bg-white rounded-2xl shadow-lg p-6" data-aos="fade-up" data-aos-delay="100">
+                    <h3 class="text-xl font-bold text-gray-900 mb-6">
+                        <i class="fas fa-clock text-primary mr-2"></i>Recent Activity
+                    </h3>
+                    
+                    <div class="space-y-4 max-h-[400px] overflow-y-auto">
+                        
+                        <!-- Activity Item 1 -->
+                        <div class="flex items-start space-x-3 p-3 bg-green-50 rounded-xl border-l-4 border-green-500">
+                            <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-check text-white"></i>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm font-bold text-gray-900">New Booking Confirmed</p>
+                                <p class="text-xs text-gray-600 truncate">Hair styling - Amaka Obi</p>
+                                <p class="text-xs text-gray-500 mt-1">2 hours ago</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Activity Item 2 -->
+                        <div class="flex items-start space-x-3 p-3 bg-blue-50 rounded-xl border-l-4 border-blue-500">
+                            <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-user-plus text-white"></i>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm font-bold text-gray-900">New Customer</p>
+                                <p class="text-xs text-gray-600 truncate">Chioma Eze registered</p>
+                                <p class="text-xs text-gray-500 mt-1">3 hours ago</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Activity Item 3 -->
+                        <div class="flex items-start space-x-3 p-3 bg-purple-50 rounded-xl border-l-4 border-purple-500">
+                            <div class="w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-money-bill-wave text-white"></i>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm font-bold text-gray-900">Payment Received</p>
+                                <p class="text-xs text-gray-600 truncate">₦15,000 from Tunde A.</p>
+                                <p class="text-xs text-gray-500 mt-1">5 hours ago</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Activity Item 4 -->
+                        <div class="flex items-start space-x-3 p-3 bg-yellow-50 rounded-xl border-l-4 border-yellow-500">
+                            <div class="w-10 h-10 bg-yellow-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-calendar-alt text-white"></i>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm font-bold text-gray-900">Appointment Pending</p>
+                                <p class="text-xs text-gray-600 truncate">Makeup - Blessing O.</p>
+                                <p class="text-xs text-gray-500 mt-1">6 hours ago</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Activity Item 5 -->
+                        <div class="flex items-start space-x-3 p-3 bg-indigo-50 rounded-xl border-l-4 border-indigo-500">
+                            <div class="w-10 h-10 bg-indigo-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-star text-white"></i>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm font-bold text-gray-900">5-Star Review</p>
+                                <p class="text-xs text-gray-600 truncate">Great service! - Ada M.</p>
+                                <p class="text-xs text-gray-500 mt-1">8 hours ago</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Activity Item 6 -->
+                        <div class="flex items-start space-x-3 p-3 bg-pink-50 rounded-xl border-l-4 border-pink-500">
+                            <div class="w-10 h-10 bg-pink-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-scissors text-white"></i>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm font-bold text-gray-900">Service Completed</p>
+                                <p class="text-xs text-gray-600 truncate">Braiding - Faith K.</p>
+                                <p class="text-xs text-gray-500 mt-1">10 hours ago</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- View All Button -->
+                    <button class="w-full mt-4 px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded-xl font-semibold text-sm text-gray-700 transition-colors">
+                        <i class="fas fa-history mr-2"></i>View All Activity
+                    </button>
+                </div>
+            </div>
+            <!-- END OF CHART + ACTIVITY GRID -->  
+                               
+        <!-- UPCOMING BOOKINGS TABLE -->
+            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden" data-aos="fade-up">
+                <div class="p-6 border-b border-gray-100 flex items-center justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-900">
+                            <i class="fas fa-calendar-check text-primary mr-2"></i>Today's Bookings
+                        </h3>
+                        <p class="text-sm text-gray-600 mt-1">{{ upcoming_bookings|length if upcoming_bookings else 0 }} appointments scheduled</p>
+                    </div>
+                    <a href="{{ url_for('bookings') }}" class="text-primary font-bold hover:text-secondary transition-colors">
+                        View All <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+                
+                {% if upcoming_bookings %}
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase">Customer</th>
+                                <th class="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase">Service</th>
+                                <th class="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase">Time</th>
+                                <th class="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase">Status</th>
+                                <th class="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            {% for booking in upcoming_bookings[:5] %}
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center text-white font-bold">
+                                            {{ booking.customer.name[0].upper() if booking.customer and booking.customer.name else 'U' }}
+                                        </div>
+                                        <div>
+                                            <p class="font-semibold text-gray-900">{{ booking.customer.name if booking.customer else 'Unknown' }}</p>
+                                            <p class="text-xs text-gray-600">{{ booking.customer.phone if booking.customer else 'N/A' }}</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <p class="font-medium text-gray-900">{{ booking.service.name if booking.service else 'N/A' }}</p>
+                                    <p class="text-xs text-gray-600">₦{{ "{:,}".format(booking.service.price) if booking.service and booking.service.price else '0' }}</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <p class="font-medium text-gray-900">{{ booking.appointment_time.strftime('%I:%M %p') if booking.appointment_time else 'N/A' }}</p>
+                                    <p class="text-xs text-gray-600">{{ booking.appointment_date.strftime('%b %d, %Y') if booking.appointment_date else 'N/A' }}</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    {% if booking.status == 'confirmed' %}
+                                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-green-100 text-green-700">Confirmed</span>
+                                    {% elif booking.status == 'pending' %}
+                                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-yellow-100 text-yellow-700">Pending</span>
+                                    {% elif booking.status == 'completed' %}
+                                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-700">Completed</span>
+                                    {% elif booking.status == 'cancelled' %}
+                                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-700">Cancelled</span>
+                                    {% else %}
+                                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-gray-100 text-gray-700">{{ booking.status|title }}</span>
+                                    {% endif %}
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2">
+                                        {% if booking.status == 'pending' %}
+                                        <form method="POST" action="{{ url_for('update_booking', booking_id=booking.id, status='confirmed') }}" class="inline">
+                                            <button type="submit" class="text-green-600 hover:text-green-800 font-bold" title="Accept">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                        </form>
+                                        <form method="POST" action="{{ url_for('update_booking', booking_id=booking.id, status='cancelled') }}" class="inline">
+                                            <button type="submit" class="text-red-600 hover:text-red-800 font-bold" title="Reject">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </form>
+                                        {% endif %}
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="p-12 text-center">
+                    <i class="fas fa-calendar-times text-6xl text-gray-300 mb-4"></i>
+                    <p class="text-xl font-bold text-gray-900 mb-2">No Bookings Today</p>
+                    <p class="text-gray-600 mb-6">Your schedule is clear. Time to relax or get more bookings!</p>
+                    <a href="{{ url_for('services') }}" class="inline-block gradient-purple-blue text-white px-8 py-3 rounded-xl font-bold shadow-lg hover:shadow-xl">
+                        <i class="fas fa-share-alt mr-2"></i>Share Booking Link
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+            
+        </div>
+    </main>
+</div>
+
+<!-- Chart.js Script -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const ctx = document.getElementById('revenueChart');
+    
+    if (ctx) {
+        console.log('✅ Revenue chart canvas found!');
+        
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [{
+                    label: 'Revenue (₦)',
+                    data: [45000, 52000, 48000, 65000, 59000, 72000, 68000],
+                    borderColor: '#6366f1',
+                    backgroundColor: 'rgba(99, 102, 241, 0.15)',
+                    borderWidth: 4,
+                    tension: 0.4,
+                    fill: true,
+                    pointBackgroundColor: '#6366f1',
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 3,
+                    pointRadius: 6,
+                    pointHoverRadius: 10,
+                    pointHoverBackgroundColor: '#6366f1',
+                    pointHoverBorderColor: '#fff',
+                    pointHoverBorderWidth: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top',
+                        align: 'end',
+                        labels: {
+                            font: { size: 14, weight: '700' },
+                            color: '#374151',
+                            padding: 20,
+                            usePointStyle: true,
+                            pointStyle: 'circle'
+                        }
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(17, 24, 39, 0.95)',
+                        padding: 16,
+                        cornerRadius: 12,
+                        titleFont: { size: 16, weight: 'bold' },
+                        bodyFont: { size: 15 },
+                        displayColors: true,
+                        boxWidth: 12,
+                        boxHeight: 12,
+                        usePointStyle: true,
+                        callbacks: {
+                            label: function(context) {
+                                return 'Revenue: ₦' + context.parsed.y.toLocaleString();
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) { return '₦' + (value / 1000) + 'k'; },
+                            font: { size: 13, weight: '600' },
+                            color: '#6b7280',
+                            padding: 12
+                        },
+                        grid: { color: 'rgba(0, 0, 0, 0.06)', drawBorder: false, lineWidth: 1 }
+                    },
+                    x: {
+                        grid: { display: false, drawBorder: false },
+                        ticks: { font: { size: 13, weight: '700' }, color: '#374151', padding: 8 }
+                    }
+                },
+                interaction: { intersect: false, mode: 'index' }
+            }
+        });
+        
+        console.log('✅ Revenue chart initialized successfully!');
+    } else {
+        console.error('❌ Revenue chart canvas not found!');
+    }
+});
+</script>
+
+{% endblock %}   

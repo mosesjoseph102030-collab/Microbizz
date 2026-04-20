@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block title %}{{ customer.name }} - Customer Details{% endblock %}
+{% block body %}
+
+<div x-data="{ sidebarOpen: true }" class="flex h-screen bg-gray-50 overflow-hidden">
+    
+    
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 overflow-y-auto">
+        
+        <header class="bg-white border-b shadow-sm sticky top-0 z-40">
+            <div class="px-8 py-5">
+                <div class="flex items-center space-x-3 mb-2">
+                    <a href="{{ url_for('customers') }}" class="text-gray-600 hover:text-gray-900">
+                        <i class="fas fa-arrow-left"></i>
+                    </a>
+                    <h1 class="text-3xl font-black text-gray-900">Customer Details</h1>
+                </div>
+            </div>
+        </header>
+        
+        <div class="p-8 space-y-6">
+            
+            <!-- Customer Info Card -->
+            <div class="bg-white rounded-2xl shadow-lg p-8">
+                <div class="flex items-start justify-between">
+                    <div class="flex items-center space-x-6">
+                        <div class="w-24 h-24 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center text-white text-4xl font-black">
+                            {{ customer.name[0].upper() }}
+                        </div>
+                        <div>
+                            <h2 class="text-3xl font-black text-gray-900 mb-2">{{ customer.name }}</h2>
+                            <div class="space-y-2">
+                                <p class="text-gray-700">
+                                    <i class="fas fa-phone text-primary mr-2"></i>{{ customer.phone }}
+                                </p>
+                                {% if customer.email %}
+                                <p class="text-gray-700">
+                                    <i class="fas fa-envelope text-primary mr-2"></i>{{ customer.email }}
+                                </p>
+                                {% endif %}
+                                <p class="text-gray-600 text-sm">
+                                    <i class="fas fa-calendar text-primary mr-2"></i>Customer since {{ customer.created_at.strftime('%B %d, %Y') if customer.created_at else 'N/A' }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Delete Button -->
+                    <form method="POST" action="{{ url_for('delete_customer', customer_id=customer.id) }}" onsubmit="return confirm('⚠️ Delete {{ customer.name }}? This will also delete all their bookings!')">
+                        <button type="submit" class="px-6 py-3 bg-red-500 text-white rounded-xl font-bold hover:bg-red-600 transition-colors">
+                            <i class="fas fa-trash mr-2"></i>Delete Customer
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Stats Row -->
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl p-6 text-white">
+                    <p class="text-sm text-white/80 mb-2">Total Bookings</p>
+                    <p class="text-4xl font-black">{{ appointments|length }}</p>
+                </div>
+                <div class="bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl p-6 text-white">
+                    <p class="text-sm text-white/80 mb-2">Total Spent</p>
+                    <p class="text-4xl font-black">₦{{ "{:,}".format(total_spent) }}</p>
+                </div>
+                <div class="bg-gradient-to-br from-purple-500 to-pink-600 rounded-2xl p-6 text-white">
+                    <p class="text-sm text-white/80 mb-2">Last Visit</p>
+                    <p class="text-2xl font-black">
+                        {% if appointments %}
+                            {{ appointments[0].appointment_date.strftime('%b %d') if appointments[0].appointment_date else 'N/A' }}
+                        {% else %}
+                            Never
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Appointment History -->
+            <div class="bg-white rounded-2xl shadow-lg p-8">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6">
+                    <i class="fas fa-history text-primary mr-2"></i>Appointment History
+                </h3>
+                
+                {% if appointments %}
+                <div class="space-y-4">
+                    {% for apt in appointments %}
+                    <div class="bg-gray-50 rounded-xl p-6 border-l-4 
+                                {% if apt.status == 'completed' %}border-green-500
+                                {% elif apt.status == 'confirmed' %}border-blue-500
+                                {% elif apt.status == 'pending' %}border-yellow-500
+                                {% else %}border-red-500{% endif %}">
+                        
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-gradient-to-r from-primary to-secondary rounded-xl flex items-center justify-center text-white">
+                                    <i class="fas fa-scissors"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-gray-900">{{ apt.service.name if apt.service else 'N/A' }}</h4>
+                                    <p class="text-sm text-gray-600">{{ apt.appointment_date.strftime('%B %d, %Y') if apt.appointment_date else 'N/A' }} at {{ apt.appointment_time.strftime('%I:%M %p') if apt.appointment_time else 'N/A' }}</p>
+                                </div>
+                            </div>
+                            
+                            <div class="text-right">
+                                <span class="px-4 py-2 rounded-full text-sm font-bold
+                                            {% if apt.status == 'completed' %}bg-green-100 text-green-700
+                                            {% elif apt.status == 'confirmed' %}bg-blue-100 text-blue-700
+                                            {% elif apt.status == 'pending' %}bg-yellow-100 text-yellow-700
+                                            {% else %}bg-red-100 text-red-700{% endif %}">
+                                    {{ apt.status|title }}
+                                </span>
+                                <p class="text-2xl font-black text-green-600 mt-2">₦{{ "{:,}".format(apt.service.price) if apt.service and apt.service.price else '0' }}</p>
+                            </div>
+                        </div>
+                        
+                        {% if apt.notes %}
+                        <div class="bg-blue-50 border-l-4 border-blue-400 p-3 rounded mt-3">
+                            <p class="text-sm text-gray-700">
+                                <i class="fas fa-comment text-blue-600 mr-2"></i><strong>Notes:</strong> {{ apt.notes }}
+                            </p>
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-12">
+                    <i class="fas fa-calendar-times text-6xl text-gray-300 mb-4"></i>
+                    <p class="text-xl font-bold text-gray-900 mb-2">No Appointment History</p>
+                    <p class="text-gray-600">This customer hasn't booked any appointments yet.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </main>
+</div>
+
+{% endblock %}

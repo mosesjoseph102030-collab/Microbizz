@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% block title %}Customers - MicroBiz{% endblock %}
+{% block body %}
+
+<div x-data="{ sidebarOpen: true }" class="flex h-screen bg-gray-50 overflow-hidden">
+    
+    <!-- SIDEBAR (Copy from staff.html, change active link to customers) -->
+    <aside :class="sidebarOpen ? 'w-72' : 'w-20'" class="bg-gradient-to-b from-gray-900 via-indigo-900 to-gray-900 text-white transition-all duration-300 shadow-2xl flex flex-col">
+        <div class="p-6 border-b border-white/10">
+            <div class="flex items-center justify-between">
+                <div x-show="sidebarOpen" class="flex items-center space-x-3">
+                    <div class="w-12 h-12 gradient-purple-blue rounded-xl flex items-center justify-center shadow-glow">
+                        <i class="fas fa-cut text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-black">MicroBiz</h1>
+                    </div>
+                </div>
+                <button @click="sidebarOpen = !sidebarOpen" class="p-2 hover:bg-white/10 rounded-lg">
+                    <i :class="sidebarOpen ? 'fa-chevron-left' : 'fa-chevron-right'" class="fas text-gray-400"></i>
+                </button>
+            </div>
+        </div>
+        
+        
+    <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
+    <a href="{{ url_for('dashboard') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-white/10">
+        <i class="fas fa-chart-pie text-xl w-6"></i>
+        <span x-show="sidebarOpen" class="font-medium">Dashboard</span>
+    </a>
+    
+    <a href="{{ url_for('bookings') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-white/10">
+        <i class="fas fa-calendar-alt text-xl w-6"></i>
+        <span x-show="sidebarOpen" class="font-medium">Bookings</span>
+    </a>
+    
+    <a href="{{ url_for('services') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-white/10">
+        <i class="fas fa-scissors text-xl w-6"></i>
+        <span x-show="sidebarOpen" class="font-medium">Services</span>
+    </a>
+    
+    <a href="{{ url_for('staff') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-white/10">
+        <i class="fas fa-users text-xl w-6"></i>
+        <span x-show="sidebarOpen" class="font-medium">Staff</span>
+    </a>
+    
+    <a href="{{ url_for('customers') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-white/10">
+        <i class="fas fa-user-friends text-xl w-6"></i>
+        <span x-show="sidebarOpen" class="font-medium">Customers</span>
+    </a>
+    
+    <!-- ANALYTICS LINK (NEW!) -->
+    <a href="{{ url_for('analytics') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-white/10">
+        <i class="fas fa-chart-bar text-xl w-6"></i>
+        <span x-show="sidebarOpen" class="font-medium">Analytics</span>
+    </a>
+    
+    <!-- PRICING/UPGRADE LINK (NEW!) -->
+    {% if current_user.subscription_plan in ['trial', 'free'] %}
+    <a href="{{ url_for('pricing') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl bg-gradient-to-r from-accent to-orange-600 text-white shadow-lg">
+        <i class="fas fa-crown text-xl w-6"></i>
+        <span x-show="sidebarOpen" class="font-semibold">Upgrade</span>
+    </a>
+    {% endif %}
+    
+    <a href="{{ url_for('settings') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-white/10">
+        <i class="fas fa-cog text-xl w-6"></i>
+        <span x-show="sidebarOpen" class="font-medium">Settings</span>
+    </a>
+</nav>
+        
+        <div class="p-4 border-t border-white/10">
+            <a href="{{ url_for('logout') }}" class="flex items-center justify-center space-x-2 px-4 py-3 rounded-xl bg-red-500/20 text-red-400">
+                <i class="fas fa-sign-out-alt"></i>
+                <span x-show="sidebarOpen">Logout</span>
+            </a>
+        </div>
+    </aside>
+    
+    <!-- MAIN -->
+    <main class="flex-1 overflow-y-auto">
+        <header class="bg-white border-b shadow-sm sticky top-0 z-40">
+            <div class="px-8 py-5">
+                <h1 class="text-3xl font-black text-gray-900">Customers</h1>
+                <p class="text-gray-600 mt-1">View all customers ({{ customers|length }})</p>
+            </div>
+        </header>
+        
+        <div class="p-8">
+            {% if customers %}
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                <table class="w-full">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase">Customer</th>
+                            <th class="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase">Phone</th>
+                            <th class="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase">Email</th>
+                            <th class="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase">Bookings</th>
+                            <th class="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y">
+                        {% for customer in customers %}
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-6 py-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center text-white font-bold">
+                                        {{ customer.name[0].upper() }}
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-gray-900">{{ customer.name }}</p>
+                                        <p class="text-xs text-gray-500">ID: {{ customer.id }}</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 text-gray-900">{{ customer.phone }}</td>
+                            <td class="px-6 py-4 text-gray-600">{{ customer.email or 'N/A' }}</td>
+                            <td class="px-6 py-4">
+                                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-bold">
+                                    {{ customer.appointments|length }} bookings
+                                </span>
+                            </td>
+                            <td class="px-6 py-4">
+                                <a href="{{ url_for('customer_detail', customer_id=customer.id) }}" class="text-primary font-bold hover:text-secondary">
+                                    View Details <i class="fas fa-arrow-right ml-1"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="bg-white rounded-2xl p-12 text-center shadow-lg">
+                <i class="fas fa-user-friends text-6xl text-gray-300 mb-4"></i>
+                <p class="text-xl text-gray-600">No customers yet. They'll appear here after their first booking.</p>
+            </div>
+            {% endif %}
+        </div>
+    </main>
+</div>
+{% endblock %}

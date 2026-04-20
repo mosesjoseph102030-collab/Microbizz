@@ -1,0 +1,274 @@
+{% extends "base.html" %}
+{% block title %}Settings - MicroBiz{% endblock %}
+{% block body %}
+
+<div x-data="{ sidebarOpen: true, activeTab: 'profile' }" class="flex h-screen bg-gray-50 overflow-hidden">
+    
+    <!-- SIDEBAR -->
+    <aside :class="sidebarOpen ? 'w-72' : 'w-20'" class="bg-gradient-to-b from-gray-900 via-indigo-900 to-gray-900 text-white transition-all duration-300 shadow-2xl flex flex-col">
+        <div class="p-6 border-b border-white/10">
+            <div class="flex items-center justify-between">
+                <div x-show="sidebarOpen" class="flex items-center space-x-3">
+                    <div class="w-12 h-12 gradient-purple-blue rounded-xl flex items-center justify-center shadow-glow">
+                        <i class="fas fa-cut text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-black">MicroBiz</h1>
+                    </div>
+                </div>
+                <button @click="sidebarOpen = !sidebarOpen" class="p-2 hover:bg-white/10 rounded-lg">
+                    <i :class="sidebarOpen ? 'fa-chevron-left' : 'fa-chevron-right'" class="fas text-gray-400"></i>
+                </button>
+            </div>
+        </div>
+        
+
+    <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
+    <a href="{{ url_for('dashboard') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-white/10">
+        <i class="fas fa-chart-pie text-xl w-6"></i>
+        <span x-show="sidebarOpen" class="font-medium">Dashboard</span>
+    </a>
+    
+    <a href="{{ url_for('bookings') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-white/10">
+        <i class="fas fa-calendar-alt text-xl w-6"></i>
+        <span x-show="sidebarOpen" class="font-medium">Bookings</span>
+    </a>
+    
+    <a href="{{ url_for('services') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-white/10">
+        <i class="fas fa-scissors text-xl w-6"></i>
+        <span x-show="sidebarOpen" class="font-medium">Services</span>
+    </a>
+    
+    <a href="{{ url_for('staff') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-white/10">
+        <i class="fas fa-users text-xl w-6"></i>
+        <span x-show="sidebarOpen" class="font-medium">Staff</span>
+    </a>
+    
+    <a href="{{ url_for('customers') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-white/10">
+        <i class="fas fa-user-friends text-xl w-6"></i>
+        <span x-show="sidebarOpen" class="font-medium">Customers</span>
+    </a>
+    
+    <!-- ANALYTICS LINK (NEW!) -->
+    <a href="{{ url_for('analytics') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-white/10">
+        <i class="fas fa-chart-bar text-xl w-6"></i>
+        <span x-show="sidebarOpen" class="font-medium">Analytics</span>
+    </a>
+    
+    <!-- PRICING/UPGRADE LINK (NEW!) -->
+    {% if current_user.subscription_plan in ['trial', 'free'] %}
+    <a href="{{ url_for('pricing') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl bg-gradient-to-r from-accent to-orange-600 text-white shadow-lg">
+        <i class="fas fa-crown text-xl w-6"></i>
+        <span x-show="sidebarOpen" class="font-semibold">Upgrade</span>
+    </a>
+    {% endif %}
+    
+    <a href="{{ url_for('settings') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-white/10">
+        <i class="fas fa-cog text-xl w-6"></i>
+        <span x-show="sidebarOpen" class="font-medium">Settings</span>
+    </a>
+</nav>
+        
+        <div class="p-4 border-t border-white/10">
+            <a href="{{ url_for('logout') }}" class="flex items-center justify-center space-x-2 px-4 py-3 rounded-xl bg-red-500/20 text-red-400">
+                <i class="fas fa-sign-out-alt"></i>
+                <span x-show="sidebarOpen">Logout</span>
+            </a>
+        </div>
+    </aside>
+    
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 overflow-y-auto">
+        
+        <header class="bg-white border-b shadow-sm sticky top-0 z-40">
+            <div class="px-8 py-5">
+                <h1 class="text-3xl font-black text-gray-900">Settings</h1>
+                <p class="text-gray-600 mt-1">Manage your account and preferences</p>
+            </div>
+        </header>
+        
+        <div class="p-8">
+            
+            <!-- Tabs -->
+            <div class="bg-white rounded-2xl shadow-lg p-2 mb-6 flex space-x-2">
+                <button @click="activeTab = 'profile'" 
+                        :class="activeTab === 'profile' ? 'bg-primary text-white' : 'text-gray-600 hover:bg-gray-100'"
+                        class="flex-1 px-6 py-3 rounded-xl font-bold transition-colors">
+                    <i class="fas fa-user mr-2"></i>Business Profile
+                </button>
+                <button @click="activeTab = 'account'" 
+                        :class="activeTab === 'account' ? 'bg-primary text-white' : 'text-gray-600 hover:bg-gray-100'"
+                        class="flex-1 px-6 py-3 rounded-xl font-bold transition-colors">
+                    <i class="fas fa-lock mr-2"></i>Account Security
+                </button>
+                <button @click="activeTab = 'subscription'" 
+                        :class="activeTab === 'subscription' ? 'bg-primary text-white' : 'text-gray-600 hover:bg-gray-100'"
+                        class="flex-1 px-6 py-3 rounded-xl font-bold transition-colors">
+                    <i class="fas fa-crown mr-2"></i>Subscription
+                </button>
+            </div>
+            
+            <!-- BUSINESS PROFILE TAB -->
+            <div x-show="activeTab === 'profile'" class="space-y-6">
+                <div class="bg-white rounded-2xl shadow-lg p-8">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Business Information</h3>
+                    
+                    <form method="POST" class="space-y-6">
+                        <input type="hidden" name="action" value="update_profile">
+                        
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Business Name</label>
+                            <input type="text" name="business_name" value="{{ current_user.business_name }}" required
+                                   class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-primary focus:outline-none">
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-2">Email</label>
+                                <input type="email" name="email" value="{{ current_user.email }}" required
+                                       class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-primary focus:outline-none">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-2">Phone Number</label>
+                                <input type="tel" name="phone" value="{{ current_user.phone or '' }}"
+                                       class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-primary focus:outline-none">
+                            </div>
+                        </div>
+                        
+                        <div class="bg-blue-50 border-2 border-blue-200 rounded-xl p-4">
+                            <p class="text-sm font-semibold text-blue-900 mb-2">
+                                <i class="fas fa-link mr-2"></i>Your Booking Page
+                            </p>
+                            <p class="text-blue-700 font-mono text-sm">
+                                {{ request.host_url }}salon/{{ current_user.slug }}
+                            </p>
+                        </div>
+                        
+                        <button type="submit" class="gradient-purple-blue text-white px-8 py-3 rounded-xl font-bold shadow-lg">
+                            <i class="fas fa-save mr-2"></i>Save Changes
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- ACCOUNT SECURITY TAB -->
+            <div x-show="activeTab === 'account'" class="space-y-6">
+                <div class="bg-white rounded-2xl shadow-lg p-8">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Change Password</h3>
+                    
+                    <form method="POST" class="space-y-6 max-w-md">
+                        <input type="hidden" name="action" value="change_password">
+                        
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Current Password</label>
+                            <input type="password" name="current_password" required
+                                   class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-primary focus:outline-none">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">New Password</label>
+                            <input type="password" name="new_password" required minlength="8"
+                                   class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-primary focus:outline-none">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Confirm New Password</label>
+                            <input type="password" name="confirm_password" required minlength="8"
+                                   class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-primary focus:outline-none">
+                        </div>
+                        
+                        <button type="submit" class="gradient-purple-blue text-white px-8 py-3 rounded-xl font-bold shadow-lg">
+                            <i class="fas fa-key mr-2"></i>Change Password
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- SUBSCRIPTION TAB -->
+            <div x-show="activeTab === 'subscription'" class="space-y-6">
+                
+                <!-- Current Plan -->
+                <div class="bg-gradient-to-r from-primary to-secondary rounded-2xl shadow-lg p-8 text-white">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <p class="text-white/80 mb-2">Current Plan</p>
+                            <h2 class="text-4xl font-black mb-4">{{ limits['name'] }}</h2>
+                            <p class="text-xl">
+                                {% if current_user.subscription_plan in ['trial', 'free'] %}
+                                    Free Plan
+                                {% else %}
+                                    ₦{{ "{:,}".format(limits['price']) }}/month
+                                {% endif %}
+                            </p>
+                        </div>
+                        <div class="w-20 h-20 bg-white/20 backdrop-blur rounded-2xl flex items-center justify-center">
+                            <i class="fas fa-crown text-5xl"></i>
+                        </div>
+                    </div>
+                    
+                    {% if current_user.subscription_status == 'trial' %}
+                    <div class="bg-white/20 backdrop-blur rounded-xl p-4 mt-6">
+                        <p class="font-semibold">
+                            <i class="fas fa-clock mr-2"></i>
+                            Trial expires: {{ current_user.trial_ends.strftime('%B %d, %Y') if current_user.trial_ends else 'N/A' }}
+                        </p>
+                    </div>
+                    {% elif current_user.subscription_status == 'active' %}
+                    <div class="bg-white/20 backdrop-blur rounded-xl p-4 mt-6">
+                        <p class="font-semibold">
+                            <i class="fas fa-calendar mr-2"></i>
+                            Renews: {{ current_user.subscription_expires.strftime('%B %d, %Y') if current_user.subscription_expires else 'N/A' }}
+                        </p>
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Plan Limits -->
+                <div class="bg-white rounded-2xl shadow-lg p-8">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Plan Limits</h3>
+                    
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="text-center p-6 bg-blue-50 rounded-xl">
+                            <i class="fas fa-calendar-alt text-4xl text-blue-600 mb-3"></i>
+                            <p class="text-3xl font-black text-gray-900">
+                                {% if limits['max_bookings_per_month'] > 100000 %}∞{% else %}{{ limits['max_bookings_per_month'] }}{% endif %}
+                            </p>
+                            <p class="text-gray-600 font-medium">Bookings/Month</p>
+                        </div>
+                        
+                        <div class="text-center p-6 bg-purple-50 rounded-xl">
+                            <i class="fas fa-users text-4xl text-purple-600 mb-3"></i>
+                            <p class="text-3xl font-black text-gray-900">
+                                {% if limits['max_staff'] > 100000 %}∞{% else %}{{ limits['max_staff'] }}{% endif %}
+                            </p>
+                            <p class="text-gray-600 font-medium">Staff Members</p>
+                        </div>
+                        
+                        <div class="text-center p-6 bg-green-50 rounded-xl">
+                            <i class="fas fa-scissors text-4xl text-green-600 mb-3"></i>
+                            <p class="text-3xl font-black text-gray-900">
+                                {% if limits['max_services'] > 100000 %}∞{% else %}{{ limits['max_services'] }}{% endif %}
+                            </p>
+                            <p class="text-gray-600 font-medium">Services</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Upgrade CTA -->
+                {% if current_user.subscription_plan in ['trial', 'free'] %}
+                <div class="bg-gradient-to-r from-orange-500 to-red-600 rounded-2xl shadow-lg p-8 text-white text-center">
+                    <h3 class="text-3xl font-black mb-3">Ready to Grow Your Business?</h3>
+                    <p class="text-xl mb-6">Unlock unlimited bookings, advanced analytics, and more!</p>
+                    <a href="{{ url_for('pricing') }}" class="inline-block bg-white text-orange-600 px-10 py-4 rounded-xl font-bold text-lg hover:shadow-xl">
+                        <i class="fas fa-rocket mr-2"></i>Upgrade Now
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </main>
+</div>
+
+<style>[x-cloak] { display: none !important; }</style>
+{% endblock %}

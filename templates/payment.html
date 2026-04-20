@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upgrade Payment - MicroBiz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+</head>
+<body class="bg-gradient-to-br from-indigo-50 to-purple-50 min-h-screen flex items-center justify-center p-4">
+    
+    <div class="max-w-md w-full">
+        
+        <!-- Payment Card -->
+        <div class="bg-white rounded-3xl shadow-2xl p-8">
+            
+            <!-- Header -->
+            <div class="text-center mb-8">
+                <div class="w-20 h-20 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-crown text-white text-3xl"></i>
+                </div>
+                <h1 class="text-3xl font-black text-gray-900 mb-2">Upgrade to {{ plan|title }}</h1>
+                <p class="text-gray-600">{{ duration|title }} Subscription</p>
+            </div>
+            
+            <!-- Price Summary -->
+            <div class="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-2xl p-6 mb-8">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-gray-700 font-medium">Plan</span>
+                    <span class="font-bold text-gray-900">{{ plan|title }}</span>
+                </div>
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-gray-700 font-medium">Billing</span>
+                    <span class="font-bold text-gray-900">{{ duration|title }}</span>
+                </div>
+                <div class="border-t-2 border-white pt-4 flex items-center justify-between">
+                    <span class="text-gray-700 font-bold">Total</span>
+                    <span class="text-3xl font-black text-gray-900">₦{{ "{:,}".format(amount / 100) }}</span>
+                </div>
+            </div>
+            
+            <!-- Payment Button -->
+            <button onclick="payWithPaystack()" 
+                    class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-4 rounded-xl font-bold text-lg shadow-lg hover:shadow-xl transition-all mb-4">
+                <i class="fas fa-lock mr-2"></i>Pay Securely with Paystack
+            </button>
+            
+            <a href="{{ url_for('pricing') }}" class="block text-center text-gray-600 hover:text-gray-900 font-medium">
+                <i class="fas fa-arrow-left mr-2"></i>Back to Pricing
+            </a>
+            
+            <!-- Trust Badges -->
+            <div class="flex items-center justify-center space-x-6 mt-8 text-sm text-gray-500">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-shield-check text-green-500"></i>
+                    <span>Secure Payment</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-lock text-indigo-600"></i>
+                    <span>SSL Encrypted</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Store payment details
+        const planName = "{{ plan }}";
+        const duration = "{{ duration }}";
+        const amountInKobo = {{ amount }};
+        const userEmail = "{{ current_user.email }}";
+        
+        function payWithPaystack() {
+            const handler = PaystackPop.setup({
+                key: 'pk_test_YOUR_PAYSTACK_PUBLIC_KEY', // ← REPLACE WITH YOUR PAYSTACK PUBLIC KEY
+                email: userEmail,
+                amount: amountInKobo,
+                currency: 'NGN',
+                ref: 'MBZ-' + Math.floor((Math.random() * 1000000000) + 1),
+                metadata: {
+                    plan: planName,
+                    duration: duration,
+                    user_email: userEmail
+                },
+                callback: function(response) {
+                    // Payment successful
+                    window.location.href = '/payment/verify/' + response.reference;
+                },
+                onClose: function() {
+                    alert('Payment cancelled');
+                }
+            });
+            handler.openIframe();
+        }
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,622 @@
+{% extends "base.html" %}
+
+{% block title %}MicroBiz - Premium Salon & Spa Management SaaS{% endblock %}
+
+{% block body %}
+
+<!-- Navigation Bar (Premium) -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-lg border-b border-gray-200 shadow-sm" x-data="{ scrolled: false }" @scroll.window="scrolled = window.pageYOffset > 20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+            <!-- Logo -->
+            <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 gradient-purple-blue rounded-xl flex items-center justify-center shadow-glow">
+                    <i class="fas fa-cut text-white text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-black bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                        MicroBiz
+                    </h1>
+                    <p class="text-xs text-gray-500 font-medium">Salon Management</p>
+                </div>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#features" class="text-gray-700 hover:text-primary font-semibold transition-colors">Features</a>
+                <a href="#pricing" class="text-gray-700 hover:text-primary font-semibold transition-colors">Pricing</a>
+                <a href="#testimonials" class="text-gray-700 hover:text-primary font-semibold transition-colors">Reviews</a>
+                <a href="{{ url_for('login') }}" class="text-gray-700 hover:text-primary font-semibold transition-colors">Login</a>
+                <a href="{{ url_for('signup') }}" class="gradient-purple-blue text-white px-8 py-3 rounded-xl font-bold shadow-premium hover:shadow-glow transform hover:scale-105">
+                    Start Free Trial
+                </a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden" @click="mobileMenu = !mobileMenu" x-data="{ mobileMenu: false }">
+                <i class="fas fa-bars text-2xl text-gray-700"></i>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section (Ultra Premium) -->
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 pt-20">
+    
+    <!-- Animated Background Circles -->
+    <div class="absolute inset-0 overflow-hidden">
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-primary/20 rounded-full blur-3xl animate-float"></div>
+        <div class="absolute top-60 -left-40 w-96 h-96 bg-secondary/20 rounded-full blur-3xl animate-float" style="animation-delay: 2s;"></div>
+        <div class="absolute bottom-20 right-1/3 w-96 h-96 bg-accent/20 rounded-full blur-3xl animate-float" style="animation-delay: 4s;"></div>
+    </div>
+    
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 z-10">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            
+            <!-- Left: Hero Text -->
+            <div class="space-y-8" data-aos="fade-right">
+                
+                <!-- Badge -->
+                <div class="inline-flex items-center space-x-2 bg-white px-4 py-2 rounded-full shadow-lg border border-gray-100">
+                    <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                    <span class="text-sm font-semibold text-gray-700">🚀 Trusted by 500+ Salons Worldwide</span>
+                </div>
+                
+                <!-- Main Headline -->
+                <h1 class="text-5xl lg:text-7xl font-black leading-tight">
+                    <span class="text-gray-900">Grow Your</span>
+                    <br>
+                    <span class="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent animate-gradient">
+                        Beauty Business
+                    </span>
+                    <br>
+                    <span class="text-gray-900">10x Faster</span>
+                </h1>
+                
+                <!-- Subheadline -->
+                <p class="text-xl text-gray-600 leading-relaxed max-w-xl">
+                    The all-in-one salon management platform that helps you book more clients, manage staff effortlessly, and scale revenue—without the chaos.
+                </p>
+                
+                <!-- CTA Buttons -->
+                <div class="flex flex-wrap gap-4">
+                    <a href="{{ url_for('signup') }}" class="gradient-purple-blue text-white px-10 py-5 rounded-xl font-bold text-lg shadow-premium hover:shadow-glow transform hover:scale-105 inline-flex items-center space-x-3">
+                        <span>Start Free 14-Day Trial</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#demo" class="bg-white text-gray-900 px-10 py-5 rounded-xl font-bold text-lg shadow-lg hover:shadow-xl transform hover:scale-105 border-2 border-gray-200 inline-flex items-center space-x-3">
+                        <i class="fas fa-play-circle text-primary"></i>
+                        <span>Watch Demo</span>
+                    </a>
+                </div>
+                
+                <!-- Trust Indicators -->
+                <div class="flex items-center space-x-6 pt-4">
+                    <div class="flex -space-x-3">
+                        <img src="https://i.pravatar.cc/40?img=1" class="w-10 h-10 rounded-full border-2 border-white" alt="User">
+                        <img src="https://i.pravatar.cc/40?img=2" class="w-10 h-10 rounded-full border-2 border-white" alt="User">
+                        <img src="https://i.pravatar.cc/40?img=3" class="w-10 h-10 rounded-full border-2 border-white" alt="User">
+                        <img src="https://i.pravatar.cc/40?img=4" class="w-10 h-10 rounded-full border-2 border-white" alt="User">
+                    </div>
+                    <div>
+                        <div class="flex items-center space-x-1 text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-sm text-gray-600 font-medium">4.9/5 from 200+ reviews</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right: Hero Image/Dashboard Preview -->
+            <div class="relative" data-aos="fade-left" data-aos-delay="200">
+                
+                <!-- Floating Cards -->
+                <div class="relative">
+                    
+                    <!-- Main Dashboard Card -->
+                    <div class="bg-white rounded-2xl shadow-2xl p-8 transform rotate-2">
+                        <div class="space-y-6">
+                            <!-- Header -->
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-gray-500 font-medium">Today's Revenue</p>
+                                    <h3 class="text-4xl font-black text-gray-900">₦245,000</h3>
+                                </div>
+                                <div class="w-16 h-16 gradient-purple-blue rounded-2xl flex items-center justify-center shadow-glow">
+                                    <i class="fas fa-chart-line text-white text-2xl"></i>
+                                </div>
+                            </div>
+                            
+                            <!-- Mini Chart -->
+                            <div class="h-32 bg-gradient-to-r from-primary/10 to-secondary/10 rounded-xl p-4 flex items-end space-x-2">
+                                <div class="flex-1 bg-primary rounded h-12"></div>
+                                <div class="flex-1 bg-primary rounded h-20"></div>
+                                <div class="flex-1 bg-primary rounded h-16"></div>
+                                <div class="flex-1 bg-secondary rounded h-24"></div>
+                                <div class="flex-1 bg-secondary rounded h-28"></div>
+                                <div class="flex-1 bg-secondary rounded h-20"></div>
+                                <div class="flex-1 bg-accent rounded h-full"></div>
+                            </div>
+                            
+                            <!-- Stats -->
+                            <div class="grid grid-cols-3 gap-4">
+                                <div class="text-center p-3 bg-green-50 rounded-xl">
+                                    <p class="text-2xl font-black text-green-600">32</p>
+                                    <p class="text-xs text-gray-600 font-medium">Bookings</p>
+                                </div>
+                                <div class="text-center p-3 bg-blue-50 rounded-xl">
+                                    <p class="text-2xl font-black text-blue-600">12</p>
+                                    <p class="text-xs text-gray-600 font-medium">Staff</p>
+                                </div>
+                                <div class="text-center p-3 bg-purple-50 rounded-xl">
+                                    <p class="text-2xl font-black text-purple-600">4.9★</p>
+                                    <p class="text-xs text-gray-600 font-medium">Rating</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Floating Notification Card -->
+                    <div class="absolute -top-8 -right-8 bg-white rounded-2xl shadow-xl p-4 animate-float w-64">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-calendar-check text-green-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-900">New Booking!</p>
+                                <p class="text-sm text-gray-600">Hair styling at 3pm</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Floating Stats Card -->
+                    <div class="absolute -bottom-8 -left-8 bg-white rounded-2xl shadow-xl p-4 animate-float w-56" style="animation-delay: 1s;">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-500 font-medium">Monthly Growth</p>
+                                <p class="text-3xl font-black text-gray-900">+47%</p>
+                            </div>
+                            <div class="text-green-500">
+                                <i class="fas fa-arrow-trend-up text-3xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+        <i class="fas fa-chevron-down text-primary text-2xl"></i>
+    </div>
+</section>
+
+<!-- Logo Cloud (Social Proof) -->
+<section class="py-16 bg-white border-y border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="text-center text-sm font-semibold text-gray-500 uppercase tracking-wider mb-8">
+            Trusted by leading salons & spas across Nigeria
+        </p>
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-8 items-center opacity-60">
+            <div class="text-center text-2xl font-black text-gray-400">GLAM STUDIOS</div>
+            <div class="text-center text-2xl font-black text-gray-400">ELITE CUTS</div>
+            <div class="text-center text-2xl font-black text-gray-400">SPA LUXURY</div>
+            <div class="text-center text-2xl font-black text-gray-400">BEAUTY HUB</div>
+            <div class="text-center text-2xl font-black text-gray-400">STYLE ZONE</div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section (Glassmorphism Cards) -->
+<section id="features" class="py-32 bg-gradient-to-br from-gray-50 to-white relative overflow-hidden">
+    
+    <!-- Background Decoration -->
+    <div class="absolute top-20 right-20 w-72 h-72 bg-primary/5 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-20 left-20 w-72 h-72 bg-secondary/5 rounded-full blur-3xl"></div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        
+        <!-- Section Header -->
+        <div class="text-center mb-20" data-aos="fade-up">
+            <div class="inline-flex items-center space-x-2 bg-primary/10 px-4 py-2 rounded-full mb-6">
+                <i class="fas fa-sparkles text-primary"></i>
+                <span class="text-sm font-bold text-primary">Everything You Need</span>
+            </div>
+            <h2 class="text-5xl font-black text-gray-900 mb-6">
+                One Platform.<br>
+                <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                    Infinite Possibilities.
+                </span>
+            </h2>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                From booking to billing, staff to analytics—everything you need to run a world-class salon.
+            </p>
+        </div>
+        
+        <!-- Features Grid -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <!-- Feature Card 1 -->
+            <div class="group bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl border border-gray-100 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="100">
+                <div class="w-16 h-16 gradient-purple-blue rounded-2xl flex items-center justify-center mb-6 group-hover:shadow-glow">
+                    <i class="fas fa-calendar-alt text-white text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">Smart Booking</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">
+                    24/7 online booking with automated reminders. Reduce no-shows by 80% and fill your schedule effortlessly.
+                </p>
+                <a href="#" class="text-primary font-bold inline-flex items-center space-x-2 group-hover:space-x-3">
+                    <span>Learn more</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <!-- Feature Card 2 -->
+            <div class="group bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl border border-gray-100 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="200">
+                <div class="w-16 h-16 gradient-gold rounded-2xl flex items-center justify-center mb-6 group-hover:shadow-glow">
+                    <i class="fas fa-users text-white text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">Staff Management</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">
+                    Manage schedules, track performance, and handle payroll—all in one place. Your team, simplified.
+                </p>
+                <a href="#" class="text-accent font-bold inline-flex items-center space-x-2 group-hover:space-x-3">
+                    <span>Learn more</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <!-- Feature Card 3 -->
+            <div class="group bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl border border-gray-100 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="300">
+                <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-emerald-600 rounded-2xl flex items-center justify-center mb-6 group-hover:shadow-glow">
+                    <i class="fas fa-credit-card text-white text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">Payment Processing</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">
+                    Accept payments online with Paystack. Fast, secure, and integrated directly into your workflow.
+                </p>
+                <a href="#" class="text-green-600 font-bold inline-flex items-center space-x-2 group-hover:space-x-3">
+                    <span>Learn more</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <!-- Feature Card 4 -->
+            <div class="group bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl border border-gray-100 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="100">
+                <div class="w-16 h-16 bg-gradient-to-r from-pink-500 to-rose-600 rounded-2xl flex items-center justify-center mb-6 group-hover:shadow-glow">
+                    <i class="fas fa-chart-line text-white text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">Analytics & Reports</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">
+                    Real-time insights on revenue, bookings, and customer trends. Make data-driven decisions.
+                </p>
+                <a href="#" class="text-pink-600 font-bold inline-flex items-center space-x-2 group-hover:space-x-3">
+                    <span>Learn more</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <!-- Feature Card 5 -->
+            <div class="group bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl border border-gray-100 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="200">
+                <div class="w-16 h-16 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center mb-6 group-hover:shadow-glow">
+                    <i class="fas fa-sms text-white text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">SMS Reminders</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">
+                    Automated SMS notifications keep clients informed and reduce missed appointments.
+                </p>
+                <a href="#" class="text-purple-600 font-bold inline-flex items-center space-x-2 group-hover:space-x-3">
+                    <span>Learn more</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <!-- Feature Card 6 -->
+            <div class="group bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl border border-gray-100 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="300">
+                <div class="w-16 h-16 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-2xl flex items-center justify-center mb-6 group-hover:shadow-glow">
+                    <i class="fas fa-mobile-alt text-white text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">Mobile Ready</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">
+                    Manage your salon from anywhere. Fully responsive design works perfectly on all devices.
+                </p>
+                <a href="#" class="text-blue-600 font-bold inline-flex items-center space-x-2 group-hover:space-x-3">
+                    <span>Learn more</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTINUE? Want pricing section, testimonials, and footer? Tell me! -->
+<!-- Pricing Section (Premium Tiers) -->
+<section id="pricing" class="py-32 bg-gradient-to-br from-gray-900 via-indigo-900 to-purple-900 relative overflow-hidden">
+    
+    <!-- Animated Background -->
+    <div class="absolute inset-0">
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl animate-float"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-accent/20 rounded-full blur-3xl animate-float" style="animation-delay: 2s;"></div>
+    </div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        
+        <!-- Section Header -->
+        <div class="text-center mb-20" data-aos="fade-up">
+            <div class="inline-flex items-center space-x-2 bg-white/10 backdrop-blur px-4 py-2 rounded-full mb-6">
+                <i class="fas fa-crown text-accent"></i>
+                <span class="text-sm font-bold text-white">Simple, Transparent Pricing</span>
+            </div>
+            <h2 class="text-5xl font-black text-white mb-6">
+                Start Free. Scale Fast.
+            </h2>
+            <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+                No hidden fees. No credit card required. Cancel anytime.
+            </p>
+        </div>
+          </section>
+
+<!-- Call to Action Section -->
+<section class="py-24 bg-gray-900 text-white">
+    <div class="max-w-6xl mx-auto px-4 text-center" data-aos="fade-up">
+        <h2 class="text-5xl font-black mb-6">Ready to Transform Your Salon?</h2>
+        <p class="text-2xl text-gray-300 mb-8 max-w-3xl mx-auto">
+            Join hundreds of salons already using MicroBiz to manage their bookings and grow their business
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+            <a href="{{ url_for('register') }}" class="gradient-purple-blue text-white px-12 py-5 rounded-2xl font-bold text-xl shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all">
+                <i class="fas fa-rocket mr-2"></i>Start Free 14-Day Trial
+            </a>
+            <a href="{{ url_for('pricing') }}" class="bg-white text-primary px-12 py-5 rounded-2xl font-bold text-xl shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all">
+                <i class="fas fa-tag mr-2"></i>View Pricing
+            </a>
+        </div>
+        
+        <p class="text-gray-400 mt-8">
+            <i class="fas fa-check-circle text-green-400 mr-2"></i>
+            No credit card required • Cancel anytime • 14-day free trial
+        </p>
+    </div>
+</section>
+
+<!-- Testimonials Section (Social Proof) --> 
+<section id="testimonials" class="py-32 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Section Header -->
+        <div class="text-center mb-20" data-aos="fade-up">
+            <div class="inline-flex items-center space-x-2 bg-primary/10 px-4 py-2 rounded-full mb-6">
+                <i class="fas fa-star text-primary"></i>
+                <span class="text-sm font-bold text-primary">Loved by Salon Owners</span>
+            </div>
+            <h2 class="text-5xl font-black text-gray-900 mb-6">
+                Don't Take Our Word.<br>
+                <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                    Hear From Our Customers.
+                </span>
+            </h2>
+        </div>
+         
+        <!-- Testimonials Grid -->
+        <div class="grid md:grid-cols-3 gap-8">
+            
+            <!-- Testimonial 1 -->
+            <div class="bg-gradient-to-br from-primary/5 to-secondary/5 rounded-3xl p-8 border border-gray-100" data-aos="fade-up" data-aos-delay="100">
+                <div class="flex items-center space-x-1 text-yellow-400 mb-6">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="text-gray-700 text-lg leading-relaxed mb-6">
+                    "MicroBiz transformed my salon business! Bookings increased by 60% in just 2 months. The automated reminders alone saved me hours every week."
+                </p>
+                <div class="flex items-center space-x-4">
+                    <img src="https://i.pravatar.cc/60?img=5" class="w-14 h-14 rounded-full" alt="Customer">
+                    <div>
+                        <p class="font-bold text-gray-900">Amaka Obi</p>
+                        <p class="text-sm text-gray-600">Owner, Glam Studios Lagos</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Testimonial 2 -->
+            <div class="bg-gradient-to-br from-accent/5 to-orange-100 rounded-3xl p-8 border border-gray-100" data-aos="fade-up" data-aos-delay="200">
+                <div class="flex items-center space-x-1 text-yellow-400 mb-6">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="text-gray-700 text-lg leading-relaxed mb-6">
+                    "Best investment I made for my business! The analytics help me make smart decisions, and my staff loves how easy it is to use."
+                </p>
+                <div class="flex items-center space-x-4">
+                    <img src="https://i.pravatar.cc/60?img=9" class="w-14 h-14 rounded-full" alt="Customer">
+                    <div>
+                        <p class="font-bold text-gray-900">Chioma Eze</p>
+                        <p class="text-sm text-gray-600">CEO, Elite Cuts Abuja</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Testimonial 3 -->
+            <div class="bg-gradient-to-br from-green-50 to-emerald-100 rounded-3xl p-8 border border-gray-100" data-aos="fade-up" data-aos-delay="300">
+                <div class="flex items-center space-x-1 text-yellow-400 mb-6">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="text-gray-700 text-lg leading-relaxed mb-6">
+                    "We went from managing bookings on WhatsApp to a professional system. Customer satisfaction went through the roof!"
+                </p>
+                <div class="flex items-center space-x-4">
+                    <img src="https://i.pravatar.cc/60?img=8" class="w-14 h-14 rounded-full" alt="Customer">
+                    <div>
+                        <p class="font-bold text-gray-900">Tunde Adeyemi</p>
+                        <p class="text-sm text-gray-600">Manager, Style Zone PH</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Stats Bar -->
+        <div class="grid md:grid-cols-4 gap-8 mt-20" data-aos="fade-up">
+            <div class="text-center">
+                <p class="text-5xl font-black bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent mb-2">500+</p>
+                <p class="text-gray-600 font-semibold">Active Salons</p>
+            </div>
+            <div class="text-center">
+                <p class="text-5xl font-black bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent mb-2">50k+</p>
+                <p class="text-gray-600 font-semibold">Bookings/Month</p>
+            </div>
+            <div class="text-center">
+                <p class="text-5xl font-black bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent mb-2">4.9★</p>
+                <p class="text-gray-600 font-semibold">Average Rating</p>
+            </div>
+            <div class="text-center">
+                <p class="text-5xl font-black bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent mb-2">99.9%</p>
+                <p class="text-gray-600 font-semibold">Uptime</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Final CTA Section (Conversion Focused) -->
+<section class="py-32 bg-gradient-to-br from-primary via-indigo-600 to-secondary relative overflow-hidden">
+    
+    <!-- Animated Background -->
+    <div class="absolute inset-0">
+        <div class="absolute top-20 right-20 w-96 h-96 bg-white/10 rounded-full blur-3xl animate-float"></div>
+        <div class="absolute bottom-20 left-20 w-96 h-96 bg-accent/20 rounded-full blur-3xl animate-float" style="animation-delay: 1s;"></div>
+    </div>
+    
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10" data-aos="zoom-in">
+        
+        <h2 class="text-6xl font-black text-white mb-8 leading-tight">
+            Ready to 10x Your<br>Salon Revenue?
+        </h2>
+        
+        <p class="text-2xl text-white/90 mb-12 max-w-2xl mx-auto">
+            Join 500+ salon owners who scaled their business with MicroBiz. Start your free trial today—no credit card required.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-6 justify-center">
+            <a href="{{ url_for('signup') }}" class="bg-white text-primary px-12 py-6 rounded-xl font-bold text-xl shadow-2xl hover:shadow-glow transform hover:scale-105 inline-flex items-center justify-center space-x-3">
+                <span>Start Free 14-Day Trial</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+            <a href="#demo" class="bg-white/10 backdrop-blur border-2 border-white text-white px-12 py-6 rounded-xl font-bold text-xl hover:bg-white/20 inline-flex items-center justify-center space-x-3">
+                <i class="fas fa-play-circle"></i>
+                <span>Watch Demo</span>
+            </a>
+        </div>
+        
+        <!-- Trust Badges -->
+        <div class="flex items-center justify-center space-x-8 mt-12 text-white/80">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-check-circle text-green-400"></i>
+                <span class="font-medium">Free 14-day trial</span>
+            </div>
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-check-circle text-green-400"></i>
+                <span class="font-medium">No credit card needed</span>
+            </div>
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-check-circle text-green-400"></i>
+                <span class="font-medium">Cancel anytime</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer (Premium Design) -->
+<footer class="bg-gray-900 text-gray-300 py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="grid md:grid-cols-5 gap-12 mb-16">
+            
+            <!-- Brand Column -->
+            <div class="md:col-span-2">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-12 h-12 gradient-purple-blue rounded-xl flex items-center justify-center">
+                        <i class="fas fa-cut text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-black text-white">MicroBiz</h3>
+                        <p class="text-xs text-gray-500">Salon Management</p>
+                    </div>
+                </div>
+                <p class="text-gray-400 leading-relaxed mb-6">
+                    The all-in-one platform that helps salon owners book more clients, manage staff, and scale revenue effortlessly.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-primary">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-primary">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-primary">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-primary">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Product -->
+            <div>
+                <h4 class="text-white font-bold mb-4">Product</h4>
+                <ul class="space-y-3">
+                    <li><a href="#features" class="hover:text-white">Features</a></li>
+                    <li><a href="#pricing" class="hover:text-white">Pricing</a></li>
+                    <li><a href="#" class="hover:text-white">Demo</a></li>
+                    <li><a href="#" class="hover:text-white">Integrations</a></li>
+                </ul>
+            </div>
+            
+            <!-- Company -->
+            <div>
+                <h4 class="text-white font-bold mb-4">Company</h4>
+                <ul class="space-y-3">
+                    <li><a href="#" class="hover:text-white">About Us</a></li>
+                    <li><a href="#" class="hover:text-white">Careers</a></li>
+                    <li><a href="#" class="hover:text-white">Blog</a></li>
+                    <li><a href="#" class="hover:text-white">Press</a></li>
+                </ul>
+            </div>
+            
+            <!-- Support -->
+            <div>
+                <h4 class="text-white font-bold mb-4">Support</h4>
+                <ul class="space-y-3">
+                    <li><a href="#" class="hover:text-white">Help Center</a></li>
+                    <li><a href="#" class="hover:text-white">Contact Us</a></li>
+                    <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-white">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Bottom Bar -->
+        <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+            <p class="text-gray-500 text-sm">© 2026 MicroBiz. All rights reserved.</p>
+            <p class="text-gray-500 text-sm mt-4 md:mt-0">
+                Made with <i class="fas fa-heart text-red-500"></i> in Nigeria
+            </p>
+        </div>
+    </div>
+</footer>
+{% endblock %}

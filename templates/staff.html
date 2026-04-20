@@ -1,0 +1,199 @@
+{% extends "base.html" %}
+{% block title %}Staff - MicroBiz{% endblock %}
+{% block body %}
+
+<div x-data="{ sidebarOpen: true, showAddModal: false }" class="flex h-screen bg-gray-50 overflow-hidden">
+    
+    <!-- SIDEBAR (Same structure as services) -->
+    <aside :class="sidebarOpen ? 'w-72' : 'w-20'" class="bg-gradient-to-b from-gray-900 via-indigo-900 to-gray-900 text-white transition-all duration-300 shadow-2xl flex flex-col">
+        <div class="p-6 border-b border-white/10">
+            <div class="flex items-center justify-between">
+                <div x-show="sidebarOpen" class="flex items-center space-x-3">
+                    <div class="w-12 h-12 gradient-purple-blue rounded-xl flex items-center justify-center shadow-glow">
+                        <i class="fas fa-cut text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-black">MicroBiz</h1>
+                        <p class="text-xs text-gray-400">Salon Management</p>
+                    </div>
+                </div>
+                <button @click="sidebarOpen = !sidebarOpen" class="p-2 hover:bg-white/10 rounded-lg">
+                    <i :class="sidebarOpen ? 'fa-chevron-left' : 'fa-chevron-right'" class="fas text-gray-400"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div x-show="sidebarOpen" class="p-6 border-b border-white/10">
+            <div class="glass rounded-xl p-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-r from-accent to-orange-600 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-store text-white"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="font-bold text-white truncate">{{ current_user.business_name }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
+    <a href="{{ url_for('dashboard') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-white/10">
+        <i class="fas fa-chart-pie text-xl w-6"></i>
+        <span x-show="sidebarOpen" class="font-medium">Dashboard</span>
+    </a>
+    
+    <a href="{{ url_for('bookings') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-white/10">
+        <i class="fas fa-calendar-alt text-xl w-6"></i>
+        <span x-show="sidebarOpen" class="font-medium">Bookings</span>
+    </a>
+    
+    <a href="{{ url_for('services') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-white/10">
+        <i class="fas fa-scissors text-xl w-6"></i>
+        <span x-show="sidebarOpen" class="font-medium">Services</span>
+    </a>
+    
+    <a href="{{ url_for('staff') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-white/10">
+        <i class="fas fa-users text-xl w-6"></i>
+        <span x-show="sidebarOpen" class="font-medium">Staff</span>
+    </a>
+    
+    <a href="{{ url_for('customers') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-white/10">
+        <i class="fas fa-user-friends text-xl w-6"></i>
+        <span x-show="sidebarOpen" class="font-medium">Customers</span>
+    </a>
+    
+    <!-- ANALYTICS LINK (NEW!) -->
+    <a href="{{ url_for('analytics') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-white/10">
+        <i class="fas fa-chart-bar text-xl w-6"></i>
+        <span x-show="sidebarOpen" class="font-medium">Analytics</span>
+    </a>
+    
+    <!-- PRICING/UPGRADE LINK (NEW!) -->
+    {% if current_user.subscription_plan in ['trial', 'free'] %}
+    <a href="{{ url_for('pricing') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl bg-gradient-to-r from-accent to-orange-600 text-white shadow-lg">
+        <i class="fas fa-crown text-xl w-6"></i>
+        <span x-show="sidebarOpen" class="font-semibold">Upgrade</span>
+    </a>
+    {% endif %}
+    
+    <a href="{{ url_for('settings') }}" class="flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-white/10">
+        <i class="fas fa-cog text-xl w-6"></i>
+        <span x-show="sidebarOpen" class="font-medium">Settings</span>
+    </a>
+</nav> 
+        
+        <div class="p-4 border-t border-white/10">
+            <a href="{{ url_for('logout') }}" class="flex items-center justify-center space-x-2 px-4 py-3 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-400">
+                <i class="fas fa-sign-out-alt"></i>
+                <span x-show="sidebarOpen">Logout</span>
+            </a>
+        </div>
+    </aside>
+    
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 overflow-y-auto">
+        
+        <header class="bg-white border-b border-gray-200 sticky top-0 z-40 shadow-sm">
+            <div class="px-8 py-5">
+                <h1 class="text-3xl font-black text-gray-900">Staff Management</h1>
+                <p class="text-gray-600 mt-1">Manage your salon team</p>
+            </div>
+        </header>
+        
+        <div class="p-8 space-y-6">
+            
+            <!-- Add Staff Button -->
+            <div class="flex justify-between items-center">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900">Team Members ({{ staff_members|length }})</h2>
+                </div>
+                <button @click="showAddModal = true" 
+                        class="gradient-purple-blue text-white px-6 py-3 rounded-xl font-bold shadow-lg">
+                    <i class="fas fa-user-plus mr-2"></i>Add Staff Member
+                </button>
+            </div>
+            
+            <!-- Staff Grid -->
+            {% if staff_members %}
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {% for member in staff_members %}
+                <div class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-16 h-16 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center text-white font-black text-2xl">
+                            {{ member.name[0].upper() }}
+                        </div>
+                        <form method="POST" action="{{ url_for('delete_staff', staff_id=member.id) }}" onsubmit="return confirm('Remove this staff member?')">
+                            <button type="submit" class="text-red-500 hover:text-red-700">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <h3 class="text-xl font-bold text-gray-900 mb-1">{{ member.name }}</h3>
+                    <p class="text-sm text-primary font-semibold mb-3">{{ member.specialization or 'Staff Member' }}</p>
+                    
+                    <div class="space-y-2 text-sm text-gray-600">
+                        {% if member.phone %}
+                        <p><i class="fas fa-phone w-5"></i> {{ member.phone }}</p>
+                        {% endif %}
+                        {% if member.email %}
+                        <p><i class="fas fa-envelope w-5"></i> {{ member.email }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="bg-white rounded-2xl p-12 text-center shadow-lg">
+                <i class="fas fa-users text-6xl text-gray-300 mb-4"></i>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">No Staff Members Yet</h3>
+                <p class="text-gray-600 mb-6">Add your first team member</p>
+                <button @click="showAddModal = true" class="gradient-purple-blue text-white px-8 py-3 rounded-xl font-bold">
+                    <i class="fas fa-user-plus mr-2"></i>Add Staff Member
+                </button>
+            </div>
+            {% endif %}
+        </div>
+    </main>
+    
+    <!-- Add Staff Modal -->
+    <div x-show="showAddModal" x-cloak class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" @click.self="showAddModal = false">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full shadow-2xl">
+            <h3 class="text-2xl font-bold text-gray-900 mb-6">Add Staff Member</h3>
+            
+            <form method="POST" action="{{ url_for('add_staff') }}" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-2">Full Name</label>
+                    <input type="text" name="name" required class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-primary focus:outline-none">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-2">Phone Number</label>
+                    <input type="tel" name="phone" class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-primary focus:outline-none">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-2">Email (Optional)</label>
+                    <input type="email" name="email" class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-primary focus:outline-none">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-2">Specialization</label>
+                    <input type="text" name="specialization" placeholder="e.g., Hair Stylist" class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-primary focus:outline-none">
+                </div>
+                
+                <div class="flex space-x-3 pt-4">
+                    <button type="button" @click="showAddModal = false" class="flex-1 px-6 py-3 border-2 border-gray-200 rounded-xl font-bold text-gray-700 hover:bg-gray-50">
+                        Cancel
+                    </button>
+                    <button type="submit" class="flex-1 gradient-purple-blue text-white px-6 py-3 rounded-xl font-bold shadow-lg">
+                        <i class="fas fa-user-plus mr-2"></i>Add Staff
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>[x-cloak] { display: none !important; }</style>
+{% endblock %}
